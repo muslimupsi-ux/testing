@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12355b">
+  <title>Penilaian Rakan Sebaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="kepala-dalam">
+      <div class="jenama">Penilaian Rakan Sebaya<small id="kepala-kursus"></small></div>
+    </div>
+  </header>
+
+  <main id="utama">
+    <div id="mesej" role="status" aria-live="polite"></div>
+
+    <!-- 1. Log masuk -->
+    <section id="skrin-masuk" hidden>
+      <h1>Nilai pembentangan rakan anda</h1>
+      <p class="subjudul">Pilih kursus dan masukkan nombor matrik anda.</p>
+      <form id="borang-masuk" class="kad" novalidate>
+        <div class="medan">
+          <label for="pilih-kursus">Kursus</label>
+          <select id="pilih-kursus" required>
+            <option value="">Memuatkan kursus…</option>
+          </select>
+        </div>
+        <div class="medan">
+          <label for="input-matrik">Nombor matrik</label>
+          <input id="input-matrik" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Contoh: L20252005894" required>
+          <p class="bantuan">Boleh ditaip dengan atau tanpa huruf L di hadapan.</p>
+        </div>
+        <button type="submit" class="btn btn-penuh" id="btn-masuk">Masuk</button>
+      </form>
+    </section>
+
+    <!-- 2. Senarai kumpulan -->
+    <section id="skrin-senarai" hidden>
+      <h1 class="salam" id="salam"></h1>
+      <p class="subjudul" id="info-kursus"></p>
+      <div class="kemajuan">
+        <p class="kemajuan-teks" id="kemajuan-teks"></p>
+        <div class="segmen" id="kemajuan-segmen" aria-hidden="true"></div>
+      </div>
+      <div id="selesai-semua" class="kad selesai-semua" hidden>
+        <div class="tanda" aria-hidden="true">✓</div>
+        <h2>Terima kasih!</h2>
+        <p>Anda telah menilai semua kumpulan.</p>
+      </div>
+      <ul class="senarai-kumpulan" id="senarai-kumpulan"></ul>
+      <div class="kaki">
+        <button type="button" class="btn-teks" id="btn-tukar">Bukan saya? Tukar pengguna</button>
+        <button type="button" class="btn-teks" id="btn-muat-semula">Muat semula</button>
+      </div>
+    </section>
+
+    <!-- 3. Borang penilaian -->
+    <section id="skrin-borang" hidden>
+      <button type="button" class="btn-teks kembali" id="btn-kembali-senarai">‹ Kembali ke senarai kumpulan</button>
+      <h1 id="borang-tajuk"></h1>
+      <p class="subjudul" id="borang-subtajuk"></p>
+      <form id="borang-nilai" novalidate>
+        <div id="senarai-kriteria"></div>
+        <div class="kad">
+          <label for="input-komen">Komen (pilihan)</label>
+          <textarea id="input-komen" maxlength="500" placeholder="Apa yang baik dan apa yang boleh diperbaiki?"></textarea>
+          <p class="kiraan" id="kiraan-komen">0 / 500</p>
+        </div>
+      </form>
+      <div class="bar-bawah">
+        <div class="bar-bawah-dalam">
+          <span class="status-isi" id="status-isi"></span>
+          <button type="button" class="btn" id="btn-semak">Semak penilaian</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pengesahan -->
+    <section id="skrin-sahkan" hidden>
+      <h1>Sahkan penilaian</h1>
+      <p class="subjudul" id="sahkan-subtajuk"></p>
+      <div class="kad">
+        <table class="jadual-sah">
+          <tbody id="sahkan-jadual"></tbody>
+        </table>
+        <div id="sahkan-komen-bekas">
+          <p class="label">Komen</p>
+          <p class="komen-sah" id="sahkan-komen"></p>
+        </div>
+      </div>
+      <p class="amaran">Penilaian tidak boleh diubah selepas dihantar.</p>
+      <div class="baris-butang">
+        <button type="button" class="btn btn-garis" id="btn-ubah">Ubah</button>
+        <button type="button" class="btn" id="btn-hantar">Hantar penilaian</button>
+      </div>
+    </section>
+
+    <div id="memuat" class="memuat" hidden>Memuatkan…</div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

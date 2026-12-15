@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12355b">
+  <title>Panel Pensyarah | Penilaian Rakan Sebaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+  <header class="kepala">
+    <div class="kepala-dalam">
+      <div class="jenama">Panel Pensyarah<small>Penilaian Rakan Sebaya</small></div>
+      <button type="button" class="btn-teks" id="btn-keluar" hidden>Log keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="mesej" role="status" aria-live="polite"></div>
+
+    <!-- Log masuk -->
+    <section id="skrin-masuk" hidden>
+      <form id="borang-masuk" class="kad sempit" novalidate>
+        <h1>Log masuk pensyarah</h1>
+        <div class="medan">
+          <label for="input-kata">Kata laluan</label>
+          <input id="input-kata" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-penuh" id="btn-masuk">Log masuk</button>
+      </form>
+    </section>
+
+    <!-- Panel -->
+    <section id="skrin-panel" hidden>
+      <div class="bar-alat">
+        <div class="medan pilih-kursus">
+          <label for="pilih-kursus">Kursus</label>
+          <select id="pilih-kursus"></select>
+        </div>
+        <div class="baris-butang">
+          <button type="button" class="btn btn-garis" id="btn-muat-semula">Muat semula</button>
+          <button type="button" class="btn btn-garis" id="btn-kursus-baru">Tambah kursus</button>
+        </div>
+      </div>
+
+      <div id="tiada-kursus" class="kad" hidden>
+        <h2>Belum ada kursus</h2>
+        <p>Mulakan dengan menambah kursus, kemudian import senarai pelajar dan kumpulan.</p>
+        <button type="button" class="btn" id="btn-kursus-pertama">Tambah kursus</button>
+      </div>
+
+      <div id="kandungan-kursus" hidden>
+        <div class="kad kepala-kursus">
+          <div>
+            <h1 id="kursus-tajuk"></h1>
+            <p class="statistik" id="kursus-statistik"></p>
+          </div>
+          <div class="kawalan-status">
+            <span class="lencana" id="kursus-status"></span>
+            <button type="button" class="btn" id="btn-togol-status"></button>
+          </div>
+        </div>
+
+        <div class="tab" role="tablist" aria-label="Bahagian">
+          <button type="button" role="tab" id="tab-ringkasan" aria-controls="panel-ringkasan" aria-selected="true">Ringkasan</button>
+          <button type="button" role="tab" id="tab-belum" aria-controls="panel-belum" aria-selected="false">Belum menilai</button>
+          <button type="button" role="tab" id="tab-luar-biasa" aria-controls="panel-luar-biasa" aria-selected="false">Penilai luar biasa</button>
+          <button type="button" role="tab" id="tab-penilaian" aria-controls="panel-penilaian" aria-selected="false">Semua penilaian</button>
+          <button type="button" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false">Import CSV</button>
+          <button type="button" role="tab" id="tab-tetapan" aria-controls="panel-tetapan" aria-selected="false">Tetapan kursus</button>
+        </div>
+
+        <div role="tabpanel" id="panel-ringkasan" aria-labelledby="tab-ringkasan" class="panel"></div>
+        <div role="tabpanel" id="panel-belum" aria-labelledby="tab-belum" class="panel" hidden></div>
+        <div role="tabpanel" id="panel-luar-biasa" aria-labelledby="tab-luar-biasa" class="panel" hidden></div>
+        <div role="tabpanel" id="panel-penilaian" aria-labelledby="tab-penilaian" class="panel" hidden></div>
+        <div role="tabpanel" id="panel-import" aria-labelledby="tab-import" class="panel" hidden></div>
+        <div role="tabpanel" id="panel-tetapan" aria-labelledby="tab-tetapan" class="panel" hidden></div>
+      </div>
+    </section>
+
+    <!-- Kursus baharu -->
+    <section id="skrin-kursus-baru" hidden>
+      <button type="button" class="btn-teks kembali" id="btn-batal-baru">‹ Kembali ke panel</button>
+      <div class="kad sederhana">
+        <h1>Tambah kursus</h1>
+        <p class="bantuan">Kursus baharu bermula dengan status TUTUP. Buka penilaian selepas senarai pelajar dan kumpulan diimport.</p>
+        <div id="bekas-kursus-baru"></div>
+      </div>
+    </section>
+
+    <div id="memuat" class="memuat" hidden>Memuatkan…</div>
+  </main>
+
+  <dialog id="dialog-komen" aria-labelledby="dialog-komen-tajuk">
+    <div class="dialog-kepala">
+      <h2 id="dialog-komen-tajuk"></h2>
+      <button type="button" class="btn btn-garis btn-kecil" id="btn-tutup-dialog">Tutup</button>
+    </div>
+    <div id="dialog-komen-isi"></div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
